@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portafolio-Angélica de la Vega Durón</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%2340f0c0%22/></svg>">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a1326;
+      color: #e0f7ff;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .bg-gradient {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0a1f3a 0%, #004d66 50%, #008080 100%);
+      z-index: -2;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: -1;
+    }
+
+    header {
+      padding: 1.2rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav {
+      display: flex;
+      gap: 1.8rem;
+    }
+
+    .nav a {
+      color: #e0f7ff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.05rem;
+      transition: color 0.3s;
+    }
+
+    .nav a:hover {
+      color: #40f0c0;
+    }
+
+    .container {
+      padding: 2.5rem 5% 6rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    .profile {
+      text-align: center;
+      margin: 4rem 0 5rem;
+    }
+
+    .profile img {
+      width: 195px;
+      height: 195px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid rgba(64,240,192,0.4);
+      box-shadow: 0 0 35px rgba(64,240,192,0.3);
+      margin-bottom: 1.5rem;
+    }
+
+    .profile h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.6rem;
+      background: linear-gradient(90deg, #40f0c0, #00c8ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .profile h2 {
+      font-size: 1.35rem;
+      color: #a0d8ff;
+      margin-bottom: 1rem;
+    }
+
+    .journal {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      background: rgba(64,240,192,0.12);
+      border: 2px solid #40f0c0;
+      border-radius: 50px;
+      color: #40f0c0;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .journal:hover {
+      background: #40f0c0;
+      color: #0a1326;
+      box-shadow: 0 0 20px rgba(64,240,192,0.5);
+    }
+
+    .instagram-bar {
+      max-width: 520px;
+      margin: 2.5rem auto 4rem;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50px;
+      padding: 0.9rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .instagram-bar input {
+      background: transparent;
+      border: none;
+      color: white;
+      flex: 1;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .instagram-bar input::placeholder {
+      color: #a0d0ff;
+    }
+
+    /* Tabs SOFTWARE / DESIGN */
+    input[name="main-tab"] {
+      display: none;
+    }
+
+    .tabs-header {
+      display: flex;
+      justify-content: center;
+      margin: 3.5rem 0 1.5rem;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+
+    .tab-label {
+      padding: 0.9rem 2.5rem;
+      background: rgba(255,255,255,0.07);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+      border-radius: 30px 30px 0 0;
+      margin: 0 0.3rem;
+    }
+
+    #software:checked ~ .tabs-header [for="software"],
+    #design:checked ~ .tabs-header [for="design"] {
+      background: #40f0c0;
+      color: #0a1326;
+    }
+
+    .tools-section .software-grid, 
+    .tools-section .design-grid {
+      display: none;
+    }
+    
+    #software:checked ~ .tools-section .software-grid,
+    #design:checked ~ .tools-section .design-grid {
+      display: grid;
+    }
+
+    .tools-section {
+      background: rgba(0,0,0,0.4);
+      border: 2px solid rgba(64,240,192,0.3);
+      border-radius: 24px;
+      padding: 2rem;
+      backdrop-filter: blur(12px);
+      text-align: center;
+    }
+
+    .tools-title {
+      font-size: 1.6rem;
+      margin-bottom: 1.8rem;
+      color: #40f0c0;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tool-card {
+      background: rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 1.4rem 1rem;
+      transition: all 0.3s;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(64,240,192,0.22);
+    }
+
+    .tool-icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 0.8rem;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .tool-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 8px;
+    }
+
+    .tool-name {
+      font-weight: 600;
+      margin: 0.5rem 0 0.3rem;
+    }
+
+    .tool-desc {
+      font-size: 0.9rem;
+      color: #a0d0ff;
+    }
+
+    /* Proyectos - tabs y grid con carruseles */
+    input[name="project-tab"] {
+      display: none;
+    }
+
+    #certificados:checked ~ .projects-tabs [for="certificados"],
+    #disenos:checked ~ .projects-tabs [for="disenos"] {
+      background: rgba(64,240,192,0.3);
+      color: #40f0c0;
+    }
+
+    .container .certificados-grid,
+    .container .disenos-grid {
+      display: none;
+    }
+
+    #certificados:checked ~ .certificados-grid {
+      display: grid;
+    }
+
+    #disenos:checked ~ .disenos-grid {
+      display: flex;
+    }
+
+    .certificados-grid {
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+      width: 100%;
+    }
+
+    .pdf-card {
+      background: rgba(255,255,255,0.06);
+      border-radius: 16px;
+      overflow: hidden;
+      width: 100%;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .pdf-card iframe {
+      width: 100%;
+      height: 280px;
+      border: none;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .pdf-card h4 {
+      color: #40f0c0;
+      font-size: 1rem;
+      text-align: center;
+      word-wrap: break-word;
+      width: 100%;
+    }
+
+    .projects-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 4rem 0 2rem;
+    }
+
+    .projects-tab-btn {
+      padding: 0.8rem 2.2rem;
+      background: rgba(255,255,255,0.08);
+      border: none;
+      border-radius: 50px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .projects-tab-btn:hover,
+    .projects-tab-btn.active {
+      background: rgba(64,240,192,0.3);
+      color: #40f0c0;
+    }
+
+    .projects-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      background: rgba(255,255,255,0.06);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      backdrop-filter: blur(10px);
+    }
+
+    .project-info {
+      flex: 1;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .project-info h3 {
+      font-size: 1.8rem;
+      color: #40f0c0;
+      margin-bottom: 1rem;
+    }
+
+    .project-info p {
+      color: #e0f7ff;
+      line-height: 1.6;
+      font-size: 1.05rem;
+      text-align: justify;
+      margin-bottom: 0.8rem;
+    }
+
+    /* CARRUSEL (solo afecta proyectos) */
+    .carousel {
+      flex: 1.2;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    @media (max-width: 850px) {
+      .project-card { flex-direction: column; }
+      .project-info { padding: 1.8rem; }
+      .carousel { width: 100%; }
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.4s ease;
+    }
+
+    .carousel-track img {
+      width: 100%;
+      flex-shrink: 0;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .carousel button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      border: none;
+      color: white;
+      font-size: 1.4rem;
+      padding: 0.4rem 0.7rem;
+      cursor: pointer;
+      border-radius: 50%;
+      z-index: 10;
+    }
+
+    .carousel .prev { left: 10px; }
+    .carousel .next { right: 10px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .project-card { flex-direction: column; }
+      .project-info { padding: 1.8rem; }
+      .carousel { border-radius: 0 0 16px 16px; border-left: none; border-top: 2px solid rgba(64,240,192,0.3); }
+      .profile img { width: 160px; height: 160px; }
+      .profile h1 { font-size: 2.4rem; }
+    }
+
+    @media (max-width: 700px) {
+      .container { padding: 2rem 4% 5rem; }
+      .profile h1 { font-size: 2.1rem; }
+      .tools-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+      .certificados-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .profile img { width: 130px; height: 130px; }
+      .profile h1 { font-size: 1.9rem; }
+      .projects-tab-btn { padding: 0.6rem 1rem; font-size: 0.9rem; margin: 0 0.2rem; }
+      .project-info p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-gradient"></div>
+<div class="overlay"></div>
+
+<!-- Encabezado eliminado -->
+
+<div class="container">
+
+  <section class="profile">
+    <img src="Foto%20de%20perfil.jpg" alt="Perfil">
+    <h1>Angélica de la Vega Durón</h1>
+    <h2>Portafolio de Trabajos</h2>
+    <a href="#" class="journal">My Journal</a>
+  </section>
+
+  <!-- Barra de búsqueda eliminada -->
+
+  <input type="radio" id="software" name="main-tab" checked>
+  <input type="radio" id="design" name="main-tab">
+
+  <div class="tabs-header">
+    <label for="software" class="tab-label">SOFTWARE</label>
+    <label for="design" class="tab-label">DESIGN</label>
+  </div>
+
+  <div class="tools-section">
+    <div class="tools-grid software-grid">
+      <div class="tool-card">
+        <div class="tool-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C++"></div>
+        <div class="tool-name">C++</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/arduino/arduino-original.svg" alt="Arduino"></div>
+        <div class="tool-name">Arduino</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL"></div>
+        <div class="tool-name">MySQL</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/0/03/Xampp_logo.svg" alt="XAMPP"></div>
+        <div class="tool-name">XAMPP</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java"></div>
+        <div class="tool-name">Java</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python"></div>
+        <div class="tool-name">Python</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML"></div>
+        <div class="tool-name">HTML</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS"></div>
+        <div class="tool-name">CSS</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript"></div>
+        <div class="tool-name">JavaScript</div>
+      </div>
+    </div>
+
+    <div class="tools-grid design-grid">
+      <div class="tool-card">
+        <div class="tool-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/canva/canva-original.svg" alt="Canva"></div>
+        <div class="tool-name">Canva</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="Figma"></div>
+        <div class="tool-name">Figma</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon"><img src="https://ui-avatars.com/api/?name=V&background=9c27b0&color=fff&size=512&font-size=0.6" alt="Visily"></div>
+        <div class="tool-name">Visily</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/3D_Builder_icon.png" alt="3D Builder" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=3D&background=222&color=40f0c0&size=512';"></div>
+        <div class="tool-name">3D Builder</div>
+      </div>
+    </div>
+  </div>
+
+  <input type="radio" id="disenos" name="project-tab" checked>
+  <input type="radio" id="certificados" name="project-tab">
+
+  <div class="projects-tabs">
+    <label for="disenos" class="projects-tab-btn">Mis Diseños</label>
+    <label for="certificados" class="projects-tab-btn">Certificados y reconocimientos</label>
+  </div>
+
+  <!-- CERTIFICADOS -->
+  <div class="projects-grid certificados-grid">
+    <div class="pdf-card">
+      <iframe src="Reconocimientos/Achievements%20-%20anglicadelavegadurn-8454%20_%20Microsoft%20Learn_Fortalecer%20la%20postura%20de%20seguridad%20con%20Microsoft%20Defender%20para%20la%20nube.pdf#view=Fit&toolbar=0"></iframe>
+      <h4>Fortalecer la postura de seguridad</h4>
+    </div>
+    <div class="pdf-card">
+      <iframe src="Reconocimientos/Achievements%20-%20anglicadelavegadurn-8454%20_%20Microsoft%20Learn_Proteger%20la%20computaci%C3%B3n,%20el%20almacenamiento%20y%20las%20bases%20de%20datos.pdf#view=Fit&toolbar=0"></iframe>
+      <h4>Proteger la computación y bases</h4>
+    </div>
+    <div class="pdf-card">
+      <iframe src="Reconocimientos/Achievements%20-%20anglicadelavegadurn-8454%20_%20Microsoft%20Learn_Proteger%20la%20identidad%20y%20el%20acceso%20en%20Azure.pdf#view=Fit&toolbar=0"></iframe>
+      <h4>Proteger identidad en Azure</h4>
+    </div>
+    <div class="pdf-card">
+      <iframe src="Reconocimientos/Achievements%20-%20anglicadelavegadurn-8454%20_%20Microsoft%20Learn_Protejer%20la%20infraestructura%20de%20la%20red%20en%20AZure.pdf#view=Fit&toolbar=0"></iframe>
+      <h4>Proteger la red en Azure</h4>
+    </div>
+    <div class="pdf-card">
+      <iframe src="Reconocimientos/CCNA-_Introduction_to_Networks_certificate_21151034-aguascalientes-tecnm-mx_1c8a5965-0721-4c89-a09a-3a4c6222972e.pdf#view=Fit&toolbar=0"></iframe>
+      <h4>CCNA Introduction to Networks</h4>
+    </div>
+    <div class="pdf-card">
+      <iframe src="Reconocimientos/CCNA-_Switching-_Routing-_and_Wireless_Essentials_certificate_21151034-aguascalientes-tecnm-mx_3701cde1-8cba-4717-b3f3-231c14bd9147.pdf#view=Fit&toolbar=0"></iframe>
+      <h4>CCNA Switching & Wireless</h4>
+    </div>
+    <div class="pdf-card">
+      <iframe src="Reconocimientos/Linux_Unhatched_certificate_21151034-aguascalientes-tecnm-mx_ee3a0f52-98aa-4847-a5c3-537ed5412341.pdf#view=Fit&toolbar=0"></iframe>
+      <h4>Linux Unhatched Certificate</h4>
+    </div>
+    <div class="pdf-card">
+      <iframe src="Reconocimientos/_certificate_21151034-aguascalientes-tecnm-mx_2c050e1f-df02-4649-aab3-a6b28264fad2.pdf#view=Fit&toolbar=0"></iframe>
+      <h4>Network Security</h4>
+    </div>
+    <div class="pdf-card">
+      <iframe src="Reconocimientos/_certificate_21151034-aguascalientes-tecnm-mx_e6dcf98f-2a8c-4385-8d00-d23c56db1012.pdf#view=Fit&toolbar=0"></iframe>
+      <h4>CCNA: Enterprise Networking, Security, and Automation</h4>
+    </div>
+    <div class="pdf-card">
+      <iframe src="Reconocimientos/Reconocimiento.pdf#view=Fit&toolbar=0"></iframe>
+      <h4>Reconocimiento General</h4>
+    </div>
+  </div>
+
+  <!-- DISEÑOS -->
+  <div class="projects-grid disenos-grid">
+
+    <!-- Proyecto Eztlan -->
+    <div class="project-card">
+      <div class="project-info">
+        <h3>Eztlan</h3>
+        <p>Desarrollo de una plataforma web y aplicación móvil orientadas a mejorar la gestión, preparación y concientización sobre la donación de sangre altruista, facilitando el acceso a información y promoviendo la participación de donadores.</p>
+        <p>Participé en la investigación de campo y realización de entrevistas para comprender las necesidades de los usuarios y definir la dirección del proyecto.</p>
+        <p>Colaboré en la definición de la paleta de colores y en su aplicación en distintos elementos gráficos.</p>
+        <p>Desarrollé materiales promocionales alineados con la identidad visual, asegurando consistencia en todas sus aplicaciones.</p>
+      </div>
+      <div class="carousel">
+        <button class="prev">&#10094;</button>
+        <div class="carousel-track">
+          <img src="Eztlan/Eztlan1.png" alt="Eztlan">
+          <img src="Eztlan/Eztlan2.png" alt="Eztlan">
+          <img src="Eztlan/Eztlan3.png" alt="Eztlan">
+          <img src="Eztlan/EztlanKidsWeb.png" alt="Eztlan">
+          <img src="Eztlan/EztlanKidsWebPlaneacion.png" alt="Eztlan">
+          <img src="Eztlan/EztlanWebAdulto.png" alt="Eztlan">
+          <img src="Eztlan/EztlanWebAdultoPlaneacion.png" alt="Eztlan">
+        </div>
+        <button class="next">&#10095;</button>
+      </div>
+    </div>
+
+    <!-- Proyecto Heados Milky -->
+    <div class="project-card">
+      <div class="project-info">
+        <h3>Heados Milky</h3>
+        <p>Desarrollé material visual para punto de venta en una heladería, enfocado en la presentación clara y atractiva de productos y precios.</p>
+        <p>Diseñé hojas informativas con la oferta de sabores de helados, paletas y chascafrutas, organizando la información de manera visualmente clara y legible para facilitar la elección del cliente.</p>
+      </div>
+      <div class="carousel">
+        <button class="prev">&#10094;</button>
+        <div class="carousel-track">
+          <img src="Heados%20Milky/1.jpg" alt="Heados Milky">
+          <img src="Heados%20Milky/2.jpg" alt="Heados Milky">
+          <img src="Heados%20Milky/3.jpg" alt="Heados Milky">
+          <img src="Heados%20Milky/4.jpg" alt="Heados Milky">
+          <img src="Heados%20Milky/5.jpg" alt="Heados Milky">
+        </div>
+        <button class="next">&#10095;</button>
+      </div>
+    </div>
+
+    <!-- Proyecto MapIta -->
+    <div class="project-card">
+      <div class="project-info">
+        <h3>MapIta</h3>
+        <p>Desarrollé el prototipo visual de una aplicación móvil orientada a ayudar a aspirantes y alumnos de nuevo ingreso a localizar sus aulas durante exámenes de admisión, así como a ubicarse dentro del estacionamiento del campus.</p>
+        <p>Definí la estructura, el orden y la distribución de las pantallas, priorizando una navegación clara e intuitiva. Enfoqué el diseño en la rápida consulta de información en contextos de presión, como los exámenes de ingreso.</p>
+      </div>
+      <div class="carousel">
+        <button class="prev">&#10094;</button>
+        <div class="carousel-track">
+          <img src="MapIta/MapIta1.png" alt="MapIta">
+          <img src="MapIta/MapIta2.png" alt="MapIta">
+          <img src="MapIta/MapIta3.png" alt="MapIta">
+          <img src="MapIta/MapIta4.1.png" alt="MapIta">
+          <img src="MapIta/MapIta4.2.png" alt="MapIta">
+          <img src="MapIta/MapIta4.png" alt="MapIta">
+          <img src="MapIta/MapIta5.png" alt="MapIta">
+          <img src="MapIta/MapIta6.1.png" alt="MapIta">
+          <img src="MapIta/MapIta6.png" alt="MapIta">
+          <img src="MapIta/MapIta7.png" alt="MapIta">
+          <img src="MapIta/MapIta8.png" alt="MapIta">
+          <img src="MapIta/MapIta9.png" alt="MapIta">
+        </div>
+        <button class="next">&#10095;</button>
+      </div>
+    </div>
+
+    <!-- Proyecto Recordi Eterni -->
+    <div class="project-card">
+      <div class="project-info">
+        <h3>Recordi Eterni</h3>
+        <p>Realicé la planeación integral de una página web para una artista dedicada a la creación de retratos por encargo, definiendo la estructura, organización del contenido y experiencia de usuario, con el objetivo de exhibir su trabajo y facilitar el contacto con clientes.</p>
+        <p>Desarrollé la identidad visual del sitio, incluyendo la selección de colores y estilo, asegurando coherencia con el enfoque artístico del proyecto. Asimismo, implementé el desarrollo frontend, encargándome de la maquetación y presentación visual del contenido.</p>
+      </div>
+      <div class="carousel">
+        <button class="prev">&#10094;</button>
+        <div class="carousel-track">
+          <img src="RecordiEterni/RecordiEterni1.png" alt="Recordi Eterni">
+          <img src="RecordiEterni/RecordiEterni2.png" alt="Recordi Eterni">
+          <img src="RecordiEterni/RecordiEterni3.png" alt="Recordi Eterni">
+          <img src="RecordiEterni/RecordiEterni4.png" alt="Recordi Eterni">
+          <img src="RecordiEterni/RecordiEterni5.png" alt="Recordi Eterni">
+          <img src="RecordiEterni/RecordiEterni6.png" alt="Recordi Eterni">
+          <img src="RecordiEterni/RecordiEterni7.png" alt="Recordi Eterni">
+          <img src="RecordiEterni/3.jpg" alt="Recordi Eterni">
+          <img src="RecordiEterni/4.jpg" alt="Recordi Eterni">
+        </div>
+        <button class="next">&#10095;</button>
+      </div>
+    </div>
+
+    <!-- Proyecto Recetario -->
+    <div class="project-card">
+      <div class="project-info">
+        <h3>Recetario</h3>
+        <p>Desarrollé la estructura y el diseño de una página web tipo recetario, enfocada en facilitar la consulta de recetas de forma clara, ordenada y accesible.</p>
+        <p>Trabajé en la organización y presentación visual del contenido, asegurando que los ingredientes y pasos fueran fáciles de identificar y seguir, priorizando una navegación intuitiva.</p>
+      </div>
+      <div class="carousel">
+        <button class="prev">&#10094;</button>
+        <div class="carousel-track">
+          <img src="Recetario/Recetario1.png" alt="Recetario">
+          <img src="Recetario/Recetario2.png" alt="Recetario">
+          <img src="Recetario/Recetario3.png" alt="Recetario">
+          <img src="Recetario/Recetario4.png" alt="Recetario">
+        </div>
+        <button class="next">&#10095;</button>
+      </div>
+    </div>
+
+    <!-- Proyecto SurvivorLink -->
+    <div class="project-card">
+      <div class="project-info">
+        <h3>SurvivorLink</h3>
+        <p>Lideré la investigación, documentación y coordinación del equipo para el desarrollo de un sistema de monitoreo de ubicación y frecuencia cardiaca en zonas sin cobertura móvil, integrando GPS, LoRa y conexión Bluetooth con una aplicación móvil.</p>
+        <p>Participé en investigación de campo y realización de entrevistas para identificar necesidades de los usuarios. Colaboré en la integración tecnológica, pruebas del sistema y evaluación de la experiencia de usuario (UX/UI).</p>
+        <p>Además, diseñé y prototipé el armazón del dispositivo mediante modelado e impresión 3D. Los logotipos no fueron de mi autoría; participé en la definición y aplicación de la paleta de colores.</p>
+      </div>
+      <div class="carousel">
+        <button class="prev">&#10094;</button>
+        <div class="carousel-track">
+          <img src="SurvivorLink/SurvivorLinkLogoAzul.jpeg" alt="SurvivorLink">
+          <img src="SurvivorLink/SurvivorLinkLogoVerde.jpeg" alt="SurvivorLink">
+          <img src="SurvivorLink/SurvivorLinkPoster1.png" alt="SurvivorLink">
+          <img src="SurvivorLink/SurvivorLinkPoster2.png" alt="SurvivorLink">
+          <img src="SurvivorLink/SurvivorLinkPoster3.png" alt="SurvivorLink">
+          <img src="SurvivorLink/SurvivorLinkPrototipo1.jpeg" alt="SurvivorLink">
+          <img src="SurvivorLink/SurvivorLinkPrototipo2.jpeg" alt="SurvivorLink">
+          <img src="SurvivorLink/SurvivorLinkPrototipoDise%C3%B1o.jpeg" alt="SurvivorLink">
+          <img src="SurvivorLink/SurvivorLinkPrototipoDise%C3%B1o2.jpeg" alt="SurvivorLink">
+          <img src="SurvivorLink/SurvivorLinkPrototipoDise%C3%B1o2Impreso.jpeg" alt="SurvivorLink">
+          <img src="SurvivorLink/SurvivorLinkPrototipoDise%C3%B1o3Impreso.jpeg" alt="SurvivorLink">
+          <img src="SurvivorLink/SurvivorLinkPrototipoDise%C3%B1o3ImpresoCaja.jpeg" alt="SurvivorLink">
+          <img src="SurvivorLink/SurvivorLinkPrototipoDise%C3%B1oGrande1.jpeg" alt="SurvivorLink">
+          <img src="SurvivorLink/SurvivorLinkPrototipoDise%C3%B1oGrande2.jpeg" alt="SurvivorLink">
+          <img src="SurvivorLink/SurvivorLinkPrototipoFinal.jpeg" alt="SurvivorLink">
+          <img src="SurvivorLink/SurvivorLinkPrototipoPeque%C3%B1o.jpeg" alt="SurvivorLink">
+        </div>
+        <button class="next">&#10095;</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll(".carousel").forEach(carousel => {
+  const track = carousel.querySelector(".carousel-track");
+  const images = track.querySelectorAll("img");
+  const prev = carousel.querySelector(".prev");
+  const next = carousel.querySelector(".next");
+
+  let index = 0;
+
+  function update() {
+    track.style.transform = `translateX(-${index * 100}%)`;
+  }
+
+  next.onclick = () => {
+    index = (index + 1) % images.length;
+    update();
+  };
+
+  prev.onclick = () => {
+    index = (index - 1 + images.length) % images.length;
+    update();
+  };
+
+  // Opcional: soporte básico para swipe en móvil
+  let startX = 0;
+  track.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX;
+  });
+  track.addEventListener('touchend', e => {
+    const endX = e.changedTouches[0].clientX;
+    if (startX - endX > 50) {
+      next.onclick();
+    } else if (endX - startX > 50) {
+      prev.onclick();
+    }
+  });
+});
+</script>
+
+</body>
+</html>
